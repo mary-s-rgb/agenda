@@ -15,9 +15,6 @@ type TimerMode = 'pomodoro' | 'shortBreak' | 'longBreak';
 })
 export class PomodoroComponent implements OnInit, OnDestroy {
 
-  // ====================================
-  // ✅ ESTADO CON SEÑALES
-  // ====================================
   
   // Duraciones de los temporizadores en segundos
   private readonly POMODORO_DURATION = 25 * 60;
@@ -52,10 +49,7 @@ export class PomodoroComponent implements OnInit, OnDestroy {
     'La mejor forma de predecir el futuro es crearlo.'
   ];
 
-  // ====================================
-  // ✅ CICLO DE VIDA Y CONSTRUCTOR
-  // ====================================
-
+  
   constructor(private pomodoroService: PomodoroService) {
     this.audio = new Audio('assets/notification.mp3');
   }
@@ -76,9 +70,7 @@ export class PomodoroComponent implements OnInit, OnDestroy {
     }
   }
 
-  // ====================================
-  // ✅ LÓGICA DEL TEMPORIZADOR
-  // ====================================
+  
 
   /** Inicia o reanuda el temporizador. */
   toggleTimer(): void {
@@ -135,11 +127,8 @@ export class PomodoroComponent implements OnInit, OnDestroy {
     }
   }
 
-  // ====================================
-  // ✅ CAMBIO DE MODO
-  // ====================================
-
-  /** Cambia el modo y resetea el temporizador. */
+  
+  // Cambia el modo y resetea el temporizador. 
   setMode(newMode: TimerMode): void {
     this.mode.set(newMode);
     this.pauseTimer(); // Pausar al cambiar de modo
@@ -157,12 +146,6 @@ export class PomodoroComponent implements OnInit, OnDestroy {
     }
   }
 
-  // ====================================
-  // ✅ UTILIDADES
-  // ====================================
-
-  /** Formatea los segundos a un string MM:SS. */
-
 
 
   resetPomodoroCount(): void {
@@ -170,9 +153,7 @@ export class PomodoroComponent implements OnInit, OnDestroy {
     if (confirmar) {
       this.pomodoroCount.set(0);
       
-      // OJO: Si tu backend guarda el progreso diario, 
-      // aquí deberías llamar a un servicio para resetearlo allá también.
-      // Ejemplo: this.pomodoroService.resetCount().subscribe();
+     
     }
   }
 

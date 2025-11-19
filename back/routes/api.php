@@ -27,6 +27,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/pomodoros', [PomodoroController::class, 'index']); 
     Route::post('/pomodoros', [PomodoroController::class, 'store']);
+    Route::delete('/pomodoros', [PomodoroController::class, 'reset']);
 
 
 });

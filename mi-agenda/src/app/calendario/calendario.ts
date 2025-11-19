@@ -450,10 +450,8 @@ openEditorEvento(id: number) {
     return;
   }
 
-  // ✅ Función auxiliar para convertir formato Angular → Laravel
+  // Función auxiliar para convertir formato Angular → Laravel
   const formatearFecha = (fecha: string, hora: string | undefined, todoElDia: boolean): string => {
-    // Angular da: "2025-11-12" y "16:45" o vacío
-    // Laravel espera: "2025-11-12 16:45:00"
     const horaFinal = (!todoElDia && hora) ? `${hora}:00` : '00:00:00';
     return `${fecha} ${horaFinal}`;
   };
@@ -469,7 +467,7 @@ openEditorEvento(id: number) {
 
   console.log('📤 Enviando evento:', data);
 
-  // ✅ Si está editando
+  //  Si está editando
   if (this.editandoEvento() !== null) {
     const id = this.editandoEvento()!;
     this.eventosService.update(id, data).subscribe({
@@ -480,7 +478,7 @@ openEditorEvento(id: number) {
       error: (err) => console.error('Error actualizando evento', err)
     });
   } 
-  // ✅ Si está creando
+  //  Si está creando
   else {
     this.eventosService.create(data as any).subscribe({
       next: (nuevo) => {
@@ -498,10 +496,8 @@ openEditorEvento(id: number) {
       return;
     }
 
-    // ✅ Función auxiliar para convertir formato Angular → Laravel
+    //  Función auxiliar para convertir formato Angular → Laravel
     const formatearFecha = (fecha: string, hora: string | undefined, todoElDia: boolean): string => {
-      // Angular da: "2025-11-12" y "16:45" o vacío
-      // Laravel espera: "2025-11-12 16:45:00"
       const horaFinal = (!todoElDia && hora) ? `${hora}:00` : '00:00:00';
       return `${fecha} ${horaFinal}`;
     };

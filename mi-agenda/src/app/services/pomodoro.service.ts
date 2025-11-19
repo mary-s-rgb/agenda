@@ -17,7 +17,9 @@ export class PomodoroService {
       map(response => response.count)
     );
   }
-
+  resetPomodoros(): Observable<any> {
+      return this.http.delete(this.apiUrl);
+    }
   savePomodoro(): Observable<any> {
     return this.http.post(this.apiUrl, {});
   }

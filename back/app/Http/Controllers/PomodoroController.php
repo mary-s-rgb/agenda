@@ -63,4 +63,32 @@ class PomodoroController extends Controller
 
         return response()->json($pomodoro, 201);
     }
+
+
+    /**
+     * @OA\Delete(
+     * path="/api/pomodoros",
+     * summary="Resetea el contador eliminando el historial de pomodoros del usuario",
+     * tags={"Pomodoros"},
+     * security={{"sanctum": {}}},
+     * @OA\Response(
+     * response=200,
+     * description="Contador reseteado exitosamente",
+     * @OA\JsonContent(
+     * @OA\Property(property="message", type="string", example="Historial eliminado")
+     * )
+     * ),
+     * @OA\Response(
+     * response=401,
+     * description="No autenticado"
+     * )
+     * )
+     */
+    public function reset()
+    {
+        // Elimina todos los registros de pomodoro que pertenezcan al usuario actual
+        Pomodoro::where('user_id', Auth::id())->delete();
+
+        return response()->json(['message' => 'Historial eliminado, contador a 0']);
+    }
 }
