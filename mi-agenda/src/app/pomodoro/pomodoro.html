@@ -44,6 +44,12 @@
     <!-- Contador de pomodoros completados -->
     <div class="pomodoro-counter">
       Pomodoros completados: <span>{{ pomodoroCount() }}</span>
+      <button 
+        class="reset-btn" 
+        (click)="resetPomodoroCount()" 
+        title="Reiniciar contador">
+        🔄
+      </button>
     </div>
 
   </div>

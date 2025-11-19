@@ -162,6 +162,21 @@ export class PomodoroComponent implements OnInit, OnDestroy {
   // ====================================
 
   /** Formatea los segundos a un string MM:SS. */
+
+
+
+  resetPomodoroCount(): void {
+    const confirmar = confirm('¿Estás seguro de que quieres reiniciar el contador a 0?');
+    if (confirmar) {
+      this.pomodoroCount.set(0);
+      
+      // OJO: Si tu backend guarda el progreso diario, 
+      // aquí deberías llamar a un servicio para resetearlo allá también.
+      // Ejemplo: this.pomodoroService.resetCount().subscribe();
+    }
+  }
+
+
   formatTime(seconds: number): string {
     const minutes = Math.floor(seconds / 60);
     const remainingSeconds = seconds % 60;

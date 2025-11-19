@@ -206,7 +206,7 @@ export class CalendarioComponent implements OnInit {
 
     const firstDay = new Date(year, month, 1);
     
-    // ✅ Ajuste para que la cuadrícula inicie en Lunes
+    // Ajuste para que la cuadrícula inicie en Lunes
     let startDayOfWeek = firstDay.getDay(); // 0=Dom, 1=Lun, ..., 6=Sáb
     startDayOfWeek = startDayOfWeek === 0 ? 6 : startDayOfWeek - 1; // 0 desfase para Lun, 6 desfase para Dom
 
@@ -673,12 +673,10 @@ openEditorTarea(id: number) {
   }
 
   logout() {
-    // Lógica de logout simulada (a completar según tu autenticación)
     console.log("Cerrando sesión...");
     this.router.navigate(['/login']);
   }
 
-  // ✅ Método para limpiar búsqueda
   clearSearch() {
     this.searchTerm.set('');
   }
