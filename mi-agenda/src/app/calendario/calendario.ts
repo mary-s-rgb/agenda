@@ -79,7 +79,7 @@ export class CalendarioComponent implements OnInit {
 
 
 
-  // ✅ 1. Propiedad computada para filtrar EVENTOS del día seleccionado
+  // Propiedad computada para filtrar EVENTOS del día seleccionado
   eventosDelDia = computed(() => {
     const selected = this.selectedDate();
     if (!selected) return []; // Si no hay fecha seleccionada, array vacío
@@ -91,7 +91,7 @@ export class CalendarioComponent implements OnInit {
     });
   });
 
-  // ✅ 2. Propiedad computada para filtrar TAREAS del día seleccionado
+  // Propiedad computada para filtrar TAREAS del día seleccionado
   tareasDelDia = computed(() => {
     const selected = this.selectedDate();
     if (!selected) return [];
@@ -108,13 +108,13 @@ export class CalendarioComponent implements OnInit {
   modalSeleccionOpen = signal(false);
   selectedDate = signal<Date | null>(null);
 
-  // ✅ Propiedad para la búsqueda
+  //  Propiedad para la búsqueda
   searchTerm = signal<string>('');
 
-  // ✅ Propiedad computada para verificar si hay búsqueda activa
+  //  Propiedad computada para verificar si hay búsqueda activa
   isSearching = computed(() => this.searchTerm().trim().length > 0);
 
-  // ✅ Propiedad computada para resultados de búsqueda
+  //  Propiedad computada para resultados de búsqueda
   searchResults = computed(() => {
     const term = this.searchTerm().trim().toLowerCase();
     if (!term) return [];
@@ -134,7 +134,7 @@ export class CalendarioComponent implements OnInit {
   currentMonthEventos = signal<Date>(new Date());
   currentMonthTareas = signal<Date>(new Date());
 
-  // ✅ Modificado: Empieza en Lunes, termina en Domingo y sin acento en Miercoles
+  //  Empieza en Lunes, termina en Domingo 
   readonly dayNames = ['Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sáb', 'Dom'];
 
   eventos = signal<CalendarEvent[]>([]);
@@ -658,15 +658,18 @@ openEditorTarea(id: number) {
   }
 
   addNewEvent() {
+    const fechaGuardada = this.selectedDate();
     this.closeSelectionModal();
     this.modalEventosOpen.set(true);
-    this.startAgregarEvento(this.selectedDate());
+    this.startAgregarEvento(fechaGuardada);
   }
 
   addNewTask() {
+    const fechaGuardada = this.selectedDate();
+
     this.closeSelectionModal();
     this.modalTareasOpen.set(true);
-    this.startAgregarTarea(this.selectedDate());
+    this.startAgregarTarea(fechaGuardada);
   }
 
   logout() {
