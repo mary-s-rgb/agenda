@@ -422,6 +422,13 @@ tareasDe(date: Date) {
   this.eventoTodoElDia = !this.eventoHoraInicio;
 }
 
+openEditorEvento(id: number) {
+  this.startEditarEvento(id);
+  this.modalAgregarEventoOpen.set(false);
+  this.modalEventosOpen.set(true);
+}
+
+
   cancelarFormularioEvento(close = true) {
     this.agregandoEvento.set(false);
     this.editandoEvento.set(null);
@@ -611,6 +618,13 @@ tareasDe(date: Date) {
     this.tareaTodoElDia = !this.tareaHoraInicio;
 }
 
+openEditorTarea(id: number) {
+  this.startEditarTarea(id);
+  this.modalAgregarTareaOpen.set(false);
+  this.modalTareasOpen.set(true);
+}
+
+
   cancelarFormularioTarea(close = true) {
     this.agregandoTarea.set(false);
     this.editandoTarea.set(null);
@@ -620,42 +634,7 @@ tareasDe(date: Date) {
 
     if (close) this.modalTareasOpen.set(false);
   }
-/*
-  guardarTarea() {
-    const fechaCompleta = (!this.tareaTodoElDia && this.tareaHora)
-      ? `${this.tareaFecha}T${this.tareaHora}:00`
-      : `${this.tareaFecha}T00:00:00`;
 
-    const data = {
-      titulo: this.tareaTitulo.trim(),
-      descripcion: this.tareaDescripcion,
-      fecha_limite: fechaCompleta
-    };
-
-    if (!data.titulo || !data.fecha_limite) {
-      console.warn('Completar título y fecha');
-      return;
-    }
-
-    if (this.editandoTarea() !== null) {
-      this.tareasService.actualizarTarea(this.editandoTarea()!, data).subscribe({
-        next: () => {
-          this.cargarTareas();
-          this.cancelarFormularioTarea();
-        },
-        error: (err) => console.error('Error editando tarea', err)
-      });
-    } else {
-      this.tareasService.crearTarea(data).subscribe({
-        next: () => {
-          this.cargarTareas();
-          this.cancelarFormularioTarea();
-        },
-        error: (err) => console.error('Error creando tarea', err)
-      });
-    }
-  }
-*/
   eliminarTarea(id: number) {
     if (!window.confirm('¿Eliminar esta tarea?')) return;
 

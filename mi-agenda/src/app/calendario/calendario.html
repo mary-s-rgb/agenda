@@ -85,10 +85,10 @@
         </div>
         <div class="result-actions">
           @if (item.tipo === 'evento') {
-            <button class="btn-sm" (click)="startEditarEvento(item.id); openEventosModalList()">Editar</button>
+            <button class="btn-sm" (click)="openEditorEvento(item.id)">Editar</button>
             <button class="btn-sm danger" (click)="eliminarEvento(item.id)">Borrar</button>
           } @else {
-            <button class="btn-sm" (click)="startEditarTarea(item.id); openTareasModalList()">Editar</button>
+            <button class="btn-sm" (click)="openEditorTarea(item.id)">Editar</button>
             <button class="btn-sm danger" (click)="eliminarTarea(item.id)">Borrar</button>
           }
         </div>
@@ -427,7 +427,7 @@
 
     <div class="form-actions">
       <button class="btn-cancel" (click)="cancelarFormularioTarea(false)">Cancelar</button>
-      <button class="btn-save" (click)="guardarTarea()">Guardar</button>
+      <button class="btn-save" type="button" (click)="guardarTarea()">Guardar</button>
     </div>
   </div>
   }
